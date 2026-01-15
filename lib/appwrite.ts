@@ -1,4 +1,3 @@
-// lib/appwrite.ts
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { Account, Avatars, Client, Databases, ID, Models, OAuthProvider, Query, Storage } from 'react-native-appwrite';
@@ -100,11 +99,9 @@ export async function getUser() {
     try {
         const response = await account.get();
         if (response.$id) {
-            // Check if user has a custom avatar URL, otherwise use initials
             let avatarUrl = response.prefs?.avatar || '';
             
             if (!avatarUrl) {
-                // Use initials avatar as fallback
                 const userAvatar = avatars.getInitials(response.name || 'U', 100, 100);
                 avatarUrl = userAvatar.toString();
             }
@@ -144,11 +141,7 @@ export async function getLatestProperties(): Promise<PropertyDocument[]> {
             config.databaseId!,
             config.propertiesCollectionId!
         );
-        
-        // Type assertion to handle the document conversion
         const documents = result.documents as unknown as PropertyDocument[];
-        
-        // Sort by creation date descending and limit to 5
         return documents
             .sort((a, b) => new Date(b.$createdAt).getTime() - new Date(a.$createdAt).getTime())
             .slice(0, 5);
@@ -165,13 +158,9 @@ export async function getProperties(params?: {
 }): Promise<PropertyDocument[]> {
     try {
         const buildQuery: any[] = [Query.orderDesc('$createdAt')];
-        
-        // Add filter for property type (House, Condo, etc.)
         if (params?.filter && params.filter !== 'All') {
             buildQuery.push(Query.equal('type', params.filter));
         }
-        
-        // Add search query for text search
         if (params?.query) {
             buildQuery.push(
                 Query.or([
@@ -196,21 +185,14 @@ export async function getProperties(params?: {
         return [];
     }
 }
-
-// Update user profile using Appwrite Account prefs
 export const updateUserProfile = async (userId: string, data: any) => {
   try {
-    // Update basic account info
     if (data.name) {
       await account.updateName(data.name);
     }
     
     if (data.email) {
-      // Note: Changing email might require verification
-      // await account.updateEmail(data.email, '');
     }
-    
-    // Store custom fields in prefs (preferences)
     const prefs: any = {};
     
     if (data.avatar) {
@@ -224,8 +206,6 @@ export const updateUserProfile = async (userId: string, data: any) => {
     if (data.bio) {
       prefs.bio = data.bio;
     }
-    
-    // Update preferences if we have any
     if (Object.keys(prefs).length > 0) {
       await account.updatePrefs(prefs);
     }
@@ -239,17 +219,9 @@ export const updateUserProfile = async (userId: string, data: any) => {
 
 export const deleteAccount = async (userId: string) => {
   try {
-    // Note: Deleting account requires special permissions
-    // This might not work without proper setup
     console.warn('Account deletion might require additional setup in Appwrite');
-    
-    // Alternative: Just delete the session (logout)
     await account.deleteSession('current');
     return true;
-    
-    // If you want actual account deletion, you need to:
-    // 1. Enable account deletion in Appwrite console
-    // 2. Use: await account.delete();
     
   } catch (error) {
     console.error('Delete account error:', error);
@@ -261,8 +233,6 @@ export const uploadImage = async (imageUri: string) => {
   try {
     const response = await fetch(imageUri);
     const blob = await response.blob();
-    
-    // Create a FormData-like object
     const file = {
       name: `${Date.now()}-profile.jpg`,
       type: 'image/jpeg',
@@ -275,8 +245,6 @@ export const uploadImage = async (imageUri: string) => {
       ID.unique(),
       file
     );
-    
-    // Get the file URL
     const fileUrl = storage.getFilePreview(
       'default', // Same bucket ID
       result.$id
@@ -297,8 +265,6 @@ export async function getPropertyById({ id }: { id: string }): Promise<PropertyD
       config.propertiesCollectionId!,
       id
     );
-    
-    // Type assertion to handle the document conversion
     return result as unknown as PropertyDocument;
   } catch (error) {
     console.error('Get property by ID error:', error);

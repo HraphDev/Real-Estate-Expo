@@ -1,4 +1,3 @@
-// app/edit-profile.tsx
 import icons from '@/constants/icons'
 import { deleteAccount, updateUserProfile, uploadImage } from '@/lib/appwrite'
 import { useGlobalContext } from '@/lib/global-provider'
@@ -105,8 +104,6 @@ const EditProfile = () => {
     setLoading(true)
     try {
       let avatarUrl = formData.avatar
-      
-      // Upload new image if it's a local URI (starts with file://)
       if (formData.avatar && formData.avatar.startsWith('file://')) {
         const uploadedImage = await uploadImage(formData.avatar)
         avatarUrl = typeof uploadedImage?.href === 'string' ? uploadedImage.href : formData.avatar
@@ -225,7 +222,6 @@ const EditProfile = () => {
           </TouchableOpacity>
         </View>
 
-        {/* Form Fields */}
         <View className="space-y-4">
           <View>
             <Text className="text-gray-600 font-rubik-medium mb-2">Full Name *</Text>

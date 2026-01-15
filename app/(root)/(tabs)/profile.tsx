@@ -1,4 +1,3 @@
-// app/(tabs)/profile.tsx
 import icons from '@/constants/icons'
 import { logout } from '@/lib/appwrite'
 import { useGlobalContext } from '@/lib/global-provider'
@@ -6,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient'
 import { router } from 'expo-router'
 import React from 'react'
 import { Alert, Image, ImageSourcePropType, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 interface SettingsItemProps {
   icon: ImageSourcePropType;
@@ -193,7 +192,7 @@ const Profile = () => {
               <View className='h-px bg-gray-100 mx-6' />
               <SettingsItem 
                 icon={icons.calendar} 
-                title="My Bookings" 
+                title="My Favorites" 
                 subtitle="View and manage bookings"
                 onPress={() => router.push('/bookings')}
               />

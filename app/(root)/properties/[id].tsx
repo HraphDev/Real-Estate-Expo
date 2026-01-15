@@ -135,8 +135,6 @@ const PropertyDetails = () => {
       </SafeAreaView>
     );
   }
-
-  // Handle images - ensure it's always an array
   const images = Array.isArray(property.image) 
     ? property.image 
     : property.image 

@@ -25,29 +25,25 @@ const SignIn = () => {
     <SafeAreaView className="bg-white h-full">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <Image
-          source={images.onboarding}
+          source={images.morocco}
           className="w-full h-4/6"
           resizeMode="contain"
         />
 
         <View className="px-10">
-          {/* Title (Darija) */}
           <Text className="text-base text-center uppercase font-rubik text-emerald-700">
             Marhba bik f AQAR 🇲🇦
           </Text>
 
-          {/* Second Title (Darija) */}
           <Text className="text-3xl font-rubik-bold text-gray-800 text-center mt-2">
             Khallina nqarrbok men{"\n"}
             <Text className="text-emerald-600">dar ahlamak</Text>
           </Text>
 
-          {/* Subtitle (English) */}
           <Text className="text-lg font-rubik text-gray-500 text-center mt-12">
             Sign in and start discovering homes made for you
           </Text>
 
-          {/* Google Login Button */}
           <TouchableOpacity
             onPress={handleLogin}
             className="bg-emerald-600 rounded-full w-full py-4 mt-5 shadow-md shadow-emerald-300"

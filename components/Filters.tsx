@@ -6,8 +6,6 @@ import { ScrollView, Text, TouchableOpacity } from 'react-native';
 const Filters = () => {
     const params = useLocalSearchParams<{filter?: string}>();
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
-    
-    // Sync with URL params when they change
     useEffect(() => {
         if (params.filter) {
             setSelectedCategory(params.filter);
@@ -19,8 +17,6 @@ const Filters = () => {
     const handleCategoryPress = (category: string) => {
         const newCategory = selectedCategory === category ? 'All' : category;
         setSelectedCategory(newCategory);
-        
-        // Update URL params - if 'All', remove the filter param
         if (newCategory === 'All') {
             router.setParams({ filter: undefined });
         } else {

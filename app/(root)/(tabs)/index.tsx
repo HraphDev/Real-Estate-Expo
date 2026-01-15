@@ -22,8 +22,6 @@ import { useAppwrite } from "@/lib/useAppwrite";
 export default function Index() {
   const { user } = useGlobalContext();
   const params = useLocalSearchParams<{ query?: string; filter?: string }>();
-
-  // Data fetching hooks
   const { data: latestProperties, loading: latestPropertiesLoading } =
     useAppwrite({
       fn: getLatestProperties,
@@ -42,8 +40,6 @@ export default function Index() {
     },
     skip: true,
   });
-
-  // Refetch when filter or query params change
   useEffect(() => {
     refetch({
       filter: params.filter || "",
@@ -51,11 +47,7 @@ export default function Index() {
       limit: 6,
     });
   }, [params.filter, params.query]);
-
-  // Navigation handler
   const handleCardPress = (id: string) => router.push(`/properties/${id}`);
-
-  // Header component for the main FlatList
   const ListHeader = () => (
     <View className="px-5 pb-6">
       {/* User Greeting Section - New Design */}
@@ -84,18 +76,8 @@ export default function Index() {
               </View>
             </View>
             
-            {/* Notification Icon */}
-            <TouchableOpacity 
-              className="p-3 rounded-2xl bg-white/20 active:bg-white/30 backdrop-blur-sm"
-              onPress={() => router.push("/notifications")}
-            >
-              <View className="relative">
-                <Image source={icons.bell} className="w-6 h-6 tint-white" />
-                <View className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 rounded-full items-center justify-center border-2 border-white shadow-sm">
-                  <Text className="text-xs text-white font-rubik-bold">2</Text>
-                </View>
-              </View>
-            </TouchableOpacity>
+           
+             
           </View>
         </View>
       </View>
@@ -191,8 +173,6 @@ export default function Index() {
       </View>
     </View>
   );
-
-  // Main render
   return (
     <SafeAreaView className="flex-1 bg-gray-50">
       <FlatList

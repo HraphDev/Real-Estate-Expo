@@ -7,8 +7,9 @@ import barChart from "@/assets/images/bar-chart.png";
 import whiteGradient from "@/assets/images/white-gradient.png";
 import map from "@/assets/images/map.png";
 import noResult from "@/assets/images/no-result.png";
-
+import morocco from "@/assets/images/SaharaMorocco.jpg"
 export default {
+  morocco,
   onboarding,
   avatar,
   newYork,

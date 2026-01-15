@@ -4,7 +4,6 @@ import { SplashScreen, Stack } from 'expo-router';
 import React, { useEffect } from 'react';
 import "./globals.css";
 import { FavoritesProvider } from '@/lib/favorites-provider';
-// Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync()
 function RootLayout() {
   const [fontsLoaded] = useFonts({

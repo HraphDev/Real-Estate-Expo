@@ -1,7 +1,7 @@
-import { createContext, ReactNode, useContext, useState, useEffect } from "react";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
+import { getUser } from "./appwrite";
 import { useAppwrite } from "./useAppwrite";
-import { getUser } from "./appwrite"; // Changed from getCurrentUser
-import AsyncStorage from '@react-native-async-storage/async-storage'
 
 interface ThemeContextType {
   isDarkMode: boolean
@@ -32,7 +32,6 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
       if (savedTheme !== null) {
         setIsDarkMode(savedTheme === 'dark')
       } else {
-        // Default to system preference
         const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         setIsDarkMode(prefersDark)
       }

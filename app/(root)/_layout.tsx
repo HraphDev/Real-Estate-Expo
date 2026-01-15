@@ -1,4 +1,3 @@
-// special layout for properties and tabs 
 
 import { useGlobalContext } from "@/lib/global-provider";
 import { Redirect, Slot } from "expo-router";
